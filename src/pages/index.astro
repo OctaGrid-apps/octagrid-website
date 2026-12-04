@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Printers from '../components/Printers.astro';
+import Features from '../components/Features.astro';
+import Download from '../components/Download.astro';
+import Architecture from '../components/Architecture.astro';
+import OpenSource from '../components/OpenSource.astro';
+import Roadmap from '../components/Roadmap.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+	title="OctaGrid — 3D printer fleet dashboard"
+	description="Monitor and control your Bambu Lab and Klipper printers from one Windows app. Free, open source, no account. It connects to printers directly over your network."
+>
+	<Header />
+	<main>
+		{/* Visitors first want to know whether their printer works, so printers come right after the hero. */}
+		<Hero />
+		<Printers />
+		<Features />
+		<Download />
+		<Architecture />
+		<OpenSource />
+		<Roadmap />
+	</main>
+	<Footer />
+</Base>

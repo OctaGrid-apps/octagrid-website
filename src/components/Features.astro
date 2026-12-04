@@ -1,0 +1,113 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const features = [
+	{
+		icon: 'fluent:dashboard-20-regular',
+		title: 'Multi-printer dashboard',
+		text: "See every printer's progress, state and temperatures at once. Open a printer for its temperature history.",
+	},
+	{
+		icon: 'fluent:play-circle-24-regular',
+		title: 'Print controls',
+		text: "Control prints right from each printer's card, or open the printer page for the full picture.",
+	},
+	{
+		icon: 'fluent:window-console-20-regular',
+		title: 'Console & events',
+		text: 'Each printer page has a console and an event history, so you can see what the printer did and when.',
+	},
+	{
+		icon: 'fluent:extension-24-regular',
+		title: 'Extensions',
+		text: 'Install a connector from Settings, review it, and approve it before it runs.',
+	},
+	{
+		icon: 'fluent:people-24-regular',
+		title: 'Workspaces',
+		text: 'Organize printers into workspaces and dashboards.',
+	},
+	{
+		icon: 'fluent:lock-closed-24-regular',
+		title: 'Encrypted secrets',
+		text: 'Access codes and API keys are encrypted at rest; the key lives in Windows Credential Manager, not next to the data.',
+	},
+	{
+		icon: 'fluent:arrow-sync-24-regular',
+		title: 'Automatic updates',
+		text: 'Installer and portable versions update themselves. Update checks contact GitHub.',
+	},
+] as const;
+---
+
+<section class="section" id="features">
+	<div class="container">
+		<span class="eyebrow">Features</span>
+		<h2 class="section-title">All your printers in one window.</h2>
+		<p class="section-lead">Bambu Lab and Klipper, side by side.</p>
+
+		<ul class="grid">
+			{
+				features.map((f) => (
+					<li class="card">
+						<span class="icon">
+							<Icon name={f.icon} size={24} />
+						</span>
+						<h3>{f.title}</h3>
+						<p>{f.text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+		gap: 16px;
+		margin: 48px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.card {
+		padding: 24px;
+		border-radius: var(--radius);
+		background: var(--surface);
+		border: 1px solid var(--border);
+		transition:
+			border-color 0.2s ease,
+			background-color 0.2s ease;
+	}
+
+	.card:hover {
+		border-color: var(--border-strong);
+		background: var(--surface-strong);
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 12px;
+		color: var(--brand-mint);
+		background: linear-gradient(140deg, rgba(27, 127, 132, 0.55), rgba(27, 127, 132, 0.15));
+		border: 1px solid rgba(166, 220, 201, 0.2);
+	}
+
+	h3 {
+		margin-top: 18px;
+		font-size: 1.08rem;
+		font-weight: 600;
+	}
+
+	p {
+		margin-top: 8px;
+		color: var(--text-muted);
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+</style>

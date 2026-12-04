@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { Icon } from 'astro-icon/components';
+import { REPO_URL } from '../lib/links';
+
+const links = [
+	{ href: '/#printers', label: 'Printers' },
+	{ href: '/#features', label: 'Features' },
+	{ href: '/#download', label: 'Download' },
+	{ href: '/#how-it-works', label: 'How it works' },
+];
+---
+
+<header class="site-header">
+	<div class="container bar">
+		<a href="/#top" class="brand" aria-label="OctaGrid home">
+			<Image src={logo} alt="" width={36} height={36} densities={[1, 2]} class="brand-logo" loading="eager" />
+			<span class="brand-name">OctaGrid</span>
+			<span class="badge">Pre-alpha</span>
+		</a>
+
+		<nav aria-label="Main">
+			<ul>
+				{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+			</ul>
+		</nav>
+
+		<a class="gh" href={REPO_URL} target="_blank" rel="noopener">
+			<Icon name="fa7-brands:github" size={18} />
+			<span>GitHub</span>
+		</a>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		background: rgba(2, 27, 29, 0.72);
+		backdrop-filter: saturate(160%) blur(14px);
+		-webkit-backdrop-filter: saturate(160%) blur(14px);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		height: 64px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		text-decoration: none;
+		margin-right: auto;
+	}
+
+	.brand-logo {
+		border-radius: 9px;
+	}
+
+	.brand-name {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.15rem;
+		letter-spacing: -0.01em;
+	}
+
+	.badge {
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--warn);
+		border: 1px solid rgba(242, 196, 109, 0.4);
+		background: rgba(242, 196, 109, 0.08);
+		border-radius: 999px;
+		padding: 2px 8px;
+	}
+
+	nav ul {
+		display: flex;
+		gap: 4px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	nav a {
+		display: block;
+		padding: 8px 12px;
+		border-radius: 8px;
+		color: var(--text-muted);
+		text-decoration: none;
+		font-size: 0.94rem;
+		font-weight: 500;
+		transition: color 0.15s ease;
+	}
+
+	nav a:hover {
+		color: var(--text);
+	}
+
+	.gh {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 14px;
+		border-radius: 999px;
+		border: 1px solid var(--border-strong);
+		text-decoration: none;
+		font-size: 0.9rem;
+		font-weight: 600;
+		transition: border-color 0.15s ease;
+	}
+
+	.gh:hover {
+		border-color: var(--accent);
+	}
+
+	@media (max-width: 860px) {
+		nav {
+			display: none;
+		}
+	}
+
+	@media (max-width: 420px) {
+		.gh span {
+			display: none;
+		}
+		.gh {
+			padding: 8px;
+		}
+	}
+</style>

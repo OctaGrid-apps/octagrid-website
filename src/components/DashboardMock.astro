@@ -1,0 +1,602 @@
+---
+// Drawn instead of a screenshot on purpose. Keep its layout and colours in step with the app's dashboard.
+import { Icon } from 'astro-icon/components';
+
+type Tone = 'printing' | 'preparing' | 'cancelled' | 'idle' | 'offline';
+interface Card {
+	name: string;
+	state: string;
+	tone: Tone;
+	progress: number;
+	layers: string;
+	preview: boolean;
+	hotend: [string, string];
+	bed: [string, string];
+	file?: string;
+	elapsed?: string;
+	left?: string;
+}
+
+const cards: Card[] = [
+	{ name: 'Voron 2.4', state: 'Printing', tone: 'printing', progress: 47, layers: '112 / 240', preview: true, file: 'gear_housing_PETG.gcode', elapsed: '01:12:40', left: '1h 21m left', hotend: ['245.1°', '245.0°'], bed: ['85.2°', '85.0°'] },
+	{ name: 'Bambulab X1C', state: 'Printing', tone: 'printing', progress: 82, layers: '301 / 366', preview: true, file: 'desk_hook_PLA_1h52m.gcode', elapsed: '01:31:05', left: '21m left', hotend: ['219.6°', '220.0°'], bed: ['55.0°', '55.0°'] },
+	{ name: 'Bambulab P1S', state: 'Preparing', tone: 'preparing', progress: 0, layers: '0 / 410', preview: true, file: 'cable_clips_x24.gcode', elapsed: '00:00:00', hotend: ['61.2°', '220.0°'], bed: ['31.2°', '60.0°'] },
+	{ name: 'Bambulab A1', state: 'Offline', tone: 'offline', progress: 0, layers: '--- / ---', preview: false, hotend: ['0.0°', '0.0°'], bed: ['0.0°', '0.0°'] },
+];
+
+const counts = Object.entries(
+	cards.reduce<Record<string, { tone: Tone; n: number }>>((acc, c) => {
+		acc[c.state] ??= { tone: c.tone, n: 0 };
+		acc[c.state].n++;
+		return acc;
+	}, {}),
+);
+---
+
+<div class="app" aria-hidden="true">
+	<div class="titlebar">
+		<img src="/favicon-32.png" alt="" width="14" height="14" />
+		<span class="title">OctaGrid</span>
+		<span class="win">
+			<span>—</span><span>☐</span><span>✕</span>
+		</span>
+	</div>
+
+	<div class="body">
+		<aside class="rail">
+			<span class="nav active"><Icon name="fluent:dashboard-20-regular" size={18} /></span>
+			<span class="nav"><Icon name="fluent:print-24-regular" size={18} /><small>Printers</small></span>
+			<span class="nav bottom"><Icon name="fluent:settings-24-regular" size={17} /><small>Settings</small></span>
+		</aside>
+
+		<div class="main">
+			<div class="toolbar">
+				<span class="select wide">Default <Icon name="fluent:chevron-down-24-regular" size={12} /></span>
+				<span class="tools">
+					<span class="tool"><Icon name="fluent:arrow-sync-24-regular" size={14} /></span>
+					<span class="tool"><Icon name="fluent:content-settings-24-regular" size={14} /></span>
+				</span>
+			</div>
+			<div class="toolbar">
+				<span class="chips">
+					{
+						counts.map(([state, { tone, n }]) => (
+							<span class={`chip ${tone}`}>
+								<i class={`dot ${tone}`} />
+								{state} <b>{n}</b>
+							</span>
+						))
+					}
+				</span>
+				<span class="select">All printers <Icon name="fluent:chevron-down-24-regular" size={12} /></span>
+			</div>
+
+			<div class="cards">
+				{
+					cards.map((c) => (
+						<div class={`card ${c.tone}`}>
+							<div class="head">
+								<span class="pbox"><Icon name="fluent:print-24-regular" size={15} /></span>
+								<div class="who">
+									<div class="name">{c.name}</div>
+									<span class={`state ${c.tone}`}><i class={`dot ${c.tone}`} />{c.state}</span>
+								</div>
+								<span class="btn-sq"><Icon name="fluent:arrow-maximize-20-regular" size={13} /></span>
+							</div>
+
+							<div class="job">
+								<span class={`preview ${c.preview ? 'has' : ''}`}>
+									{c.preview ? (
+										<svg viewBox="0 0 40 40" width="40" height="40">
+											<defs>
+												<linearGradient id={`g-${c.progress}`} x1="0" y1="0" x2="1" y2="1">
+													<stop offset="0" stop-color="#6fd3c0" />
+													<stop offset="1" stop-color="#1b7f84" />
+												</linearGradient>
+											</defs>
+											<path d="M20 6 33 13v14l-13 7-13-7V13z" fill={`url(#g-${c.progress})`} />
+											<path d="M7 13l13 7 13-7M20 20v14" stroke="rgba(0,0,0,.25)" fill="none" />
+										</svg>
+									) : (
+										<>
+											<Icon name="fluent:cube-24-regular" size={18} />
+											<small>NO PREVIEW</small>
+										</>
+									)}
+								</span>
+								<div class="job-info">
+									{c.file && <div class="filename">{c.file}</div>}
+									<div class="job-row">
+										<span class="pct">{c.progress}%</span>
+										{c.elapsed && (
+											<span class="times">
+												<span>{c.elapsed}</span>
+												{c.left && <span>{c.left}</span>}
+											</span>
+										)}
+										<span class="layers"><Icon name="fluent:layer-24-regular" size={11} />{c.layers}</span>
+									</div>
+									{c.tone === 'printing' && (
+										<svg class="bar" viewBox="0 0 100 3" preserveAspectRatio="none">
+											<rect class="track" width="100" height="3" />
+											<rect class="fill" width={c.progress} height="3" />
+										</svg>
+									)}
+								</div>
+							</div>
+
+							<div class="temps">
+								<div class="tile">
+									<small>HOTEND</small>
+									<b>{c.hotend[0]}</b>
+									<span>{c.hotend[1]}</span>
+								</div>
+								<div class="tile">
+									<small>BED</small>
+									<b>{c.bed[0]}</b>
+									<span>{c.bed[1]}</span>
+								</div>
+							</div>
+
+							<div class="actions">
+								<span class="btn-sq"><Icon name="fluent:text-bullet-list-square-clock-24-regular" size={13} /></span>
+								<span class={`btn-sq ${c.tone === 'offline' ? 'off' : ''}`}>
+									<Icon name="fluent:stop-24-regular" size={13} />
+								</span>
+								{c.tone === 'printing' ? (
+									<span class="btn-sq">
+										<Icon name="fluent:pause-24-regular" size={13} />
+									</span>
+								) : (
+									<span class={`btn-sq ${c.tone === 'idle' ? '' : 'off'}`}>
+										<Icon name="fluent:play-24-regular" size={13} />
+									</span>
+								)}
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	/* Approximated from screenshots of the app's dark theme */
+	.app {
+		--app-bg: #262222;
+		--app-bg-2: #2b2524;
+		--app-card: rgba(255, 255, 255, 0.035);
+		--app-tile: rgba(255, 255, 255, 0.06);
+		--app-border: rgba(255, 255, 255, 0.09);
+		--app-text: #f2f0ef;
+		--app-muted: #a8a3a1;
+		--app-faint: #7d7876;
+		--app-accent: #e0703a;
+		--app-pill: #2c3439;
+		--ok: #3dd68c;
+		--ok-bg: rgba(61, 214, 140, 0.12);
+		--prep: #8a96ff;
+		--prep-bg: rgba(138, 150, 255, 0.12);
+		--cancel: #f0a64a;
+		--cancel-bg: rgba(240, 166, 74, 0.12);
+
+		border-radius: 12px;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		background: linear-gradient(160deg, var(--app-bg) 30%, #2e2524);
+		color: var(--app-text);
+		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
+		overflow: hidden;
+		font-family: var(--font-sans);
+		font-size: 11px;
+		line-height: 1.3;
+		user-select: none;
+	}
+
+	.titlebar {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 7px 10px;
+		background: #1e1b1b;
+		color: var(--app-muted);
+		font-size: 10.5px;
+	}
+
+	.titlebar img {
+		border-radius: 3px;
+	}
+
+	.win {
+		margin-left: auto;
+		display: flex;
+		gap: 16px;
+		font-size: 10px;
+	}
+
+	.body {
+		display: flex;
+	}
+
+	.rail {
+		width: 52px;
+		flex: none;
+		display: flex;
+		flex-direction: column;
+		background: #1e1b1b;
+		color: var(--app-text);
+		padding-bottom: 8px;
+	}
+
+	.nav {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 3px;
+		padding: 10px 0;
+	}
+
+	.nav small {
+		font-size: 8px;
+		color: var(--app-text);
+	}
+
+	.nav.active {
+		background: rgba(255, 255, 255, 0.07);
+		color: var(--app-accent);
+	}
+
+	.nav.active::before {
+		content: '';
+		position: absolute;
+		left: 3px;
+		top: 30%;
+		bottom: 30%;
+		width: 2px;
+		border-radius: 2px;
+		background: var(--app-accent);
+	}
+
+	.nav.bottom {
+		margin-top: auto;
+	}
+
+	.main {
+		flex: 1;
+		min-width: 0;
+		padding: 12px 14px 14px;
+	}
+
+	.toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 9px;
+	}
+
+	.select {
+		display: inline-flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		min-width: 120px;
+		padding: 6px 9px;
+		border-radius: 5px;
+		background: var(--app-tile);
+		font-size: 11px;
+	}
+
+	.select.wide {
+		min-width: 160px;
+	}
+
+	.tools {
+		display: flex;
+		gap: 6px;
+	}
+
+	.tool,
+	.btn-sq {
+		display: grid;
+		place-items: center;
+		width: 26px;
+		height: 26px;
+		border-radius: 5px;
+		background: var(--app-tile);
+		border: 1px solid var(--app-border);
+		color: var(--app-text);
+	}
+
+	.chips {
+		display: flex;
+		gap: 5px;
+		flex-wrap: wrap;
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 2px 7px;
+		border-radius: 999px;
+		background: var(--app-pill);
+		color: var(--app-muted);
+		font-size: 10px;
+	}
+
+	.chip b {
+		color: var(--app-text);
+		font-weight: 600;
+	}
+
+	.dot {
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: var(--app-faint);
+	}
+
+	.printing {
+		--tone: var(--ok);
+		--tone-bg: var(--ok-bg);
+	}
+
+	.preparing {
+		--tone: var(--prep);
+		--tone-bg: var(--prep-bg);
+	}
+
+	.cancelled {
+		--tone: var(--cancel);
+		--tone-bg: var(--cancel-bg);
+	}
+
+	.dot.printing,
+	.dot.preparing,
+	.dot.cancelled {
+		background: var(--tone);
+	}
+
+	.chip.printing,
+	.chip.preparing,
+	.chip.cancelled,
+	.state.printing,
+	.state.preparing,
+	.state.cancelled {
+		color: var(--tone);
+		background: var(--tone-bg);
+	}
+
+	.chip.printing b,
+	.chip.preparing b,
+	.chip.cancelled b {
+		color: inherit;
+	}
+
+	.card.printing .pbox,
+	.card.preparing .pbox,
+	.card.cancelled .pbox {
+		color: var(--tone);
+		border-color: var(--tone);
+		background: var(--tone-bg);
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		gap: 9px;
+		padding: 10px;
+		border-radius: 9px;
+		background: var(--app-card);
+		border: 1px solid var(--app-border);
+		min-width: 0;
+	}
+
+	.head {
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.pbox {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		flex: none;
+		border-radius: 5px;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+	}
+
+	.who {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.name {
+		font-weight: 700;
+		font-size: 12px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.state {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin-top: 2px;
+		padding: 1px 8px;
+		border-radius: 3px;
+		background: var(--app-pill);
+		color: var(--app-muted);
+		font-size: 9.5px;
+	}
+
+	.job {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.preview {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 3px;
+		width: 50px;
+		height: 50px;
+		flex: none;
+		border-radius: 5px;
+		background: var(--app-tile);
+		color: var(--app-muted);
+	}
+
+	.preview small {
+		font-size: 5.5px;
+		letter-spacing: 0.06em;
+	}
+
+	.job-info {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+	}
+
+	.filename {
+		font-family: var(--font-mono);
+		font-size: 8.5px;
+		font-weight: 700;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.job-row {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		min-width: 0;
+	}
+
+	.pct {
+		font-size: 17px;
+		font-weight: 700;
+		line-height: 1.1;
+		flex: none;
+	}
+
+	.times {
+		display: flex;
+		flex-direction: column;
+		color: var(--app-muted);
+		font-size: 8.5px;
+		line-height: 1.35;
+		white-space: nowrap;
+		min-width: 0;
+		overflow: hidden;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* SVG rather than an inline style="width:…", which the Content Security Policy would block */
+	.bar {
+		display: block;
+		width: 100%;
+		height: 3px;
+		border-radius: 999px;
+		overflow: hidden;
+	}
+
+	.bar .track {
+		fill: rgba(255, 255, 255, 0.06);
+	}
+
+	.bar .fill {
+		fill: var(--ok);
+	}
+
+	.layers {
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		flex: none;
+		color: var(--app-muted);
+		font-size: 9px;
+		white-space: nowrap;
+	}
+
+
+	.temps {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 7px;
+	}
+
+	.tile {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 6px 6px 7px;
+		border-radius: 5px;
+		background: var(--app-tile);
+	}
+
+	.tile small {
+		align-self: flex-start;
+		font-size: 8px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--app-muted);
+	}
+
+	.tile b {
+		font-size: 11.5px;
+		margin-top: 2px;
+	}
+
+	.tile span {
+		font-size: 9px;
+		color: var(--app-faint);
+	}
+
+	.actions {
+		display: flex;
+		justify-content: flex-end;
+		gap: 5px;
+		margin-top: auto;
+		padding-top: 8px;
+		border-top: 1px solid var(--app-border);
+	}
+
+	.btn-sq.off {
+		color: var(--app-faint);
+		background: transparent;
+	}
+
+	@media (max-width: 520px) {
+		.rail {
+			display: none;
+		}
+		.select.wide {
+			min-width: 0;
+		}
+		.cards {
+			grid-template-columns: 1fr;
+		}
+		.card:nth-child(n + 2) {
+			display: none;
+		}
+	}
+</style>

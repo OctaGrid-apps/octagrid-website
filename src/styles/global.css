@@ -1,0 +1,201 @@
+:root {
+	/* Brand colours come from the OctaGrid app icon */
+	--brand-ink: #00292c;
+	--brand-teal: #1b7f84;
+	--brand-teal-bright: #35a7a8;
+	--brand-mint: #a6dcc9;
+
+	--bg: #021b1d;
+	--bg-raised: #062a2d;
+	--surface: rgba(255, 255, 255, 0.04);
+	--surface-strong: rgba(255, 255, 255, 0.07);
+	--border: rgba(166, 220, 201, 0.14);
+	--border-strong: rgba(166, 220, 201, 0.28);
+
+	--text: #e9f4f1;
+	--text-muted: #9fbcb7;
+	--text-faint: #6e8f8a;
+
+	--accent: var(--brand-mint);
+	--warn: #f2c46d;
+	--danger: #f08a7e;
+
+	/* --font-inter and --font-space-grotesk are defined by the fonts config in astro.config.mjs */
+	--font-sans: var(--font-inter);
+	--font-display: var(--font-space-grotesk);
+	--font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
+	--radius-sm: 8px;
+	--radius: 14px;
+	--radius-lg: 22px;
+
+	--container: 1160px;
+	--gutter: clamp(16px, 4vw, 32px);
+
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 80px;
+	-webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--font-sans);
+	font-size: 16px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-display);
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	margin: 0;
+	text-wrap: balance;
+}
+
+p {
+	margin: 0;
+	text-wrap: pretty;
+}
+
+code {
+	font-family: var(--font-mono);
+	font-size: 0.92em;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.container {
+	width: 100%;
+	max-width: var(--container);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.section {
+	padding-block: clamp(72px, 10vw, 120px);
+}
+
+.eyebrow {
+	display: inline-block;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--accent);
+	margin-bottom: 14px;
+}
+
+.section-title {
+	font-size: clamp(1.9rem, 4vw, 2.75rem);
+	max-width: 20ch;
+}
+
+.section-lead {
+	margin-top: 16px;
+	color: var(--text-muted);
+	font-size: 1.08rem;
+	max-width: 60ch;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 0 22px;
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: 0.98rem;
+	text-decoration: none;
+	border: 1px solid transparent;
+	transition:
+		transform 0.15s ease,
+		background-color 0.15s ease,
+		border-color 0.15s ease;
+	white-space: nowrap;
+}
+
+.btn:hover {
+	transform: translateY(-1px);
+}
+
+.btn svg {
+	width: 18px;
+	height: 18px;
+	flex: none;
+}
+
+.btn-primary {
+	background: var(--brand-mint);
+	color: var(--brand-ink);
+}
+
+.btn-primary:hover {
+	background: #c2eadb;
+}
+
+.btn-ghost {
+	background: var(--surface);
+	border-color: var(--border-strong);
+	color: var(--text);
+}
+
+.btn-ghost:hover {
+	background: var(--surface-strong);
+	border-color: var(--accent);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

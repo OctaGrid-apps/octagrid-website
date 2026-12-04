@@ -1,0 +1,10 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "octagrid-website",
+	"compatibility_date": "2026-12-04",
+	"assets": {
+		"directory": "./dist",
+		// The default ("none") answers unknown URLs with an empty 404 instead of src/pages/404.astro.
+		"not_found_handling": "404-page"
+	}
+}

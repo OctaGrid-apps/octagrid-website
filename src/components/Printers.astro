@@ -1,0 +1,205 @@
+---
+import { Icon } from 'astro-icon/components';
+import { REPO_URL } from '../lib/links';
+
+interface Protocol {
+	name: string;
+	models: string;
+	protocol: string;
+	transport: string;
+	requirement?: { title: string; text: string };
+}
+
+const protocols: Protocol[] = [
+	{
+		name: 'Bambu Lab',
+		models: 'X1, P1 and A1 series',
+		protocol: 'Bambu Lab MQTT',
+		transport: 'Local network · MQTT + FTPS',
+		requirement: {
+			title: 'Before you connect',
+			text: "Newer firmware may require LAN Only mode and Developer Mode to control prints from OctaGrid. LAN Only mode turns off Bambu's cloud features, such as remote access in Bambu Handy and printing through Bambu Cloud.",
+		},
+	},
+	{
+		name: 'Klipper',
+		models: 'Any printer running Moonraker',
+		protocol: 'Moonraker',
+		transport: 'Local network · WebSocket JSON-RPC + HTTP',
+	},
+];
+---
+
+<section class="section printers" id="printers">
+	<div class="container">
+		<span class="eyebrow">Supported printers</span>
+		<h2 class="section-title">Does it work with my printer?</h2>
+		<p class="section-lead">
+			OctaGrid talks to printers directly over your local network. Each family is handled by a connector, so the
+			dashboard looks and behaves the same no matter what is printing.
+		</p>
+
+		<div class="grid">
+			{
+				protocols.map((p) => (
+					<article class="card">
+						<div class="head">
+							<span class="icon">
+								<Icon name="fluent:print-24-regular" size={26} />
+							</span>
+							<div>
+								<h3>{p.name}</h3>
+								<p class="models">{p.models}</p>
+							</div>
+						</div>
+						<dl>
+							<div>
+								<dt>Protocol</dt>
+								<dd>{p.protocol}</dd>
+							</div>
+							<div>
+								<dt>Connection</dt>
+								<dd>{p.transport}</dd>
+							</div>
+						</dl>
+						{p.requirement && (
+							<div class="requirement" role="note">
+								<Icon name="fluent:warning-24-regular" size={18} />
+								<p>
+									<strong>{p.requirement.title}:</strong> {p.requirement.text}
+								</p>
+							</div>
+						)}
+					</article>
+				))
+			}
+		</div>
+
+		<p class="dev">
+			<Icon name="fluent:extension-24-regular" size={18} />
+			<span>
+				Building support for another printer?{' '}
+				<a href={`${REPO_URL}/blob/main/docs/EXTENSIONS.md`} target="_blank" rel="noopener">
+					Read the extensions guide
+				</a>
+			</span>
+		</p>
+	</div>
+</section>
+
+<style>
+	.printers {
+		background: linear-gradient(180deg, transparent, rgba(6, 42, 45, 0.6) 30%, rgba(6, 42, 45, 0.6) 70%, transparent);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		margin-top: 48px;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		padding: 26px;
+		border-radius: var(--radius-lg);
+		background: var(--bg-raised);
+		border: 1px solid var(--border);
+	}
+
+	.head {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		flex: none;
+		border-radius: 14px;
+		color: var(--brand-ink);
+		background: linear-gradient(140deg, var(--brand-mint), var(--brand-teal-bright));
+	}
+
+	h3 {
+		font-size: 1.3rem;
+	}
+
+	.models {
+		color: var(--text-muted);
+		font-size: 0.92rem;
+		margin-top: 2px;
+	}
+
+	dl {
+		margin: 24px 0 0;
+		display: grid;
+		gap: 14px;
+	}
+
+	dt {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-faint);
+	}
+
+	dd {
+		margin: 2px 0 0;
+		font-size: 0.98rem;
+	}
+
+	.requirement {
+		display: flex;
+		gap: 10px;
+		margin-top: 22px;
+		padding: 14px 16px;
+		border-radius: var(--radius-sm);
+		border: 1px solid rgba(242, 196, 109, 0.3);
+		background: rgba(242, 196, 109, 0.06);
+		color: var(--text-muted);
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+
+	.requirement :global(svg) {
+		flex: none;
+		color: var(--warn);
+		margin-top: 2px;
+	}
+
+	.requirement strong {
+		color: var(--warn);
+	}
+
+	.dev {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-top: 20px;
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	.dev :global(svg) {
+		flex: none;
+		color: var(--brand-mint);
+	}
+
+	.dev a {
+		color: var(--accent);
+		font-weight: 600;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 860px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

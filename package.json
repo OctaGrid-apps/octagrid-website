@@ -1,0 +1,26 @@
+{
+  "name": "octagrid-website",
+  "type": "module",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "preview:worker": "astro build && wrangler dev",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@iconify-json/fa7-brands": "^1.2.4",
+    "@iconify-json/fluent": "^1.2.62",
+    "astro": "^7.4.14",
+    "astro-icon": "^1.2.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

@@ -1,0 +1,142 @@
+---
+import { Icon } from 'astro-icon/components';
+import DashboardMock from './DashboardMock.astro';
+import { RELEASES_URL, REPO_URL } from '../lib/links';
+---
+
+<section class="hero" id="top">
+	<div class="glow" aria-hidden="true"></div>
+	<div class="container grid">
+		<div class="copy">
+			<a class="pill" href={RELEASES_URL} target="_blank" rel="noopener">
+				<span class="pill-dot"></span>
+				Pre-alpha builds available
+				<Icon name="fluent:arrow-right-24-regular" size={14} />
+			</a>
+
+			<h1>Your whole 3D printer fleet, <span class="accent">on one grid.</span></h1>
+
+			<p class="lead">
+				Monitor and control your Bambu Lab and Klipper printers from one Windows app. Free, open source, no account.
+				It connects to printers directly over your network.
+			</p>
+
+			<div class="ctas">
+				<a class="btn btn-primary" href="#download">
+					<Icon name="fa7-brands:windows" />
+					Download for Windows
+				</a>
+				<a class="btn btn-ghost" href={REPO_URL} target="_blank" rel="noopener">
+					<Icon name="fa7-brands:github" />
+					Star on GitHub
+				</a>
+			</div>
+		</div>
+
+		<div class="visual">
+			<DashboardMock />
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		padding-block: clamp(56px, 9vw, 104px) clamp(64px, 9vw, 112px);
+		overflow: hidden;
+	}
+
+	.glow {
+		position: absolute;
+		inset: -20% -10% auto -10%;
+		height: 900px;
+		background:
+			radial-gradient(40% 50% at 75% 35%, rgba(27, 127, 132, 0.45), transparent 70%),
+			radial-gradient(30% 40% at 15% 10%, rgba(166, 220, 201, 0.12), transparent 70%);
+		pointer-events: none;
+	}
+
+	.grid {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		gap: clamp(40px, 6vw, 72px);
+		align-items: center;
+	}
+
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 6px 12px 6px 10px;
+		border-radius: 999px;
+		border: 1px solid rgba(242, 196, 109, 0.35);
+		background: rgba(242, 196, 109, 0.07);
+		color: var(--warn);
+		font-size: 0.85rem;
+		font-weight: 600;
+		text-decoration: none;
+		transition: border-color 0.15s ease;
+	}
+
+	.pill:hover {
+		border-color: var(--warn);
+	}
+
+	.pill-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--warn);
+		box-shadow: 0 0 0 4px rgba(242, 196, 109, 0.18);
+	}
+
+	h1 {
+		margin-top: 22px;
+		font-size: clamp(2.5rem, 6vw, 4.1rem);
+		font-weight: 700;
+		letter-spacing: -0.035em;
+	}
+
+	.accent {
+		background: linear-gradient(100deg, var(--brand-mint) 10%, var(--brand-teal-bright) 90%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.lead {
+		margin-top: 22px;
+		font-size: clamp(1.05rem, 1.6vw, 1.18rem);
+		color: var(--text-muted);
+		max-width: 52ch;
+	}
+
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 32px;
+	}
+
+
+	.visual {
+		transform: perspective(1600px) rotateY(-6deg) rotateX(2deg);
+		transform-origin: left center;
+	}
+
+	@media (max-width: 960px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+		.visual {
+			transform: none;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.ctas .btn {
+			flex: 1 1 100%;
+		}
+	}
+</style>

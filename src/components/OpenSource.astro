@@ -1,0 +1,89 @@
+---
+import { Icon } from 'astro-icon/components';
+import { ISSUES_URL, REPO_URL } from '../lib/links';
+---
+
+<section class="section" id="open-source">
+	<div class="container grid">
+		<div>
+			<span class="eyebrow">Open source</span>
+			<h2 class="section-title">Built in the open, MIT licensed.</h2>
+			<p class="section-lead">
+				OctaGrid is written in C# on .NET 11 with Avalonia UI. Read the code, file an issue, or build it yourself in a
+				couple of commands.
+			</p>
+			<div class="ctas">
+				<a class="btn btn-ghost" href={REPO_URL} target="_blank" rel="noopener">
+					<Icon name="fa7-brands:github" /> View the repository
+				</a>
+				<a class="btn btn-ghost" href={ISSUES_URL} target="_blank" rel="noopener">
+					<Icon name="fluent:bug-24-regular" /> Report a bug
+				</a>
+			</div>
+		</div>
+
+		<div class="terminal">
+			<div class="term-bar">
+				<Icon name="fluent:window-console-20-regular" size={16} />
+				<span>PowerShell</span>
+			</div>
+			<pre><code><span class="c"># Requires the .NET 11 SDK</span>
+git clone https://github.com/OctaGrid-apps/OctaGrid.git
+cd OctaGrid
+dotnet build OctaGrid.slnx
+dotnet run --project src/OctaGrid.Client/OctaGrid.Client.Desktop/OctaGrid.Client.Desktop.csproj</code></pre>
+		</div>
+	</div>
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: clamp(40px, 6vw, 72px);
+		align-items: center;
+	}
+
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 28px;
+	}
+
+	.terminal {
+		border-radius: var(--radius);
+		border: 1px solid var(--border-strong);
+		background: #011416;
+		overflow: hidden;
+	}
+
+	.term-bar {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 16px;
+		border-bottom: 1px solid var(--border);
+		color: var(--text-faint);
+		font-size: 0.82rem;
+	}
+
+	pre {
+		margin: 0;
+		padding: 20px;
+		overflow-x: auto;
+		font-size: 0.88rem;
+		line-height: 1.8;
+		color: var(--text);
+	}
+
+	.c {
+		color: var(--text-faint);
+	}
+
+	@media (max-width: 900px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,151 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<section class="section roadmap-section" id="roadmap">
+	<div class="container">
+		<div class="roadmap">
+			<div class="roadmap-copy">
+				<span class="tag">Planned, not available yet</span>
+				<h2>Remote mode</h2>
+				<p>
+					You will be able to install an agent on a small machine next to your printers, then connect from the desktop
+					client wherever you are. The client will talk to a server, the server will relay to your agent, and the agent
+					will keep talking to the printers on their local network.
+				</p>
+			</div>
+
+			<ol class="chain" aria-label="Planned remote mode: client, server, agent, printers">
+				<li>
+					<span class="node-icon"><Icon name="fluent:desktop-24-regular" size={20} /></span>
+					<span><strong>Client</strong><small>Your PC, anywhere</small></span>
+				</li>
+				<li class="hop" aria-hidden="true"><Icon name="fluent:globe-24-regular" size={14} /></li>
+				<li>
+					<span class="node-icon"><Icon name="fluent:server-24-regular" size={20} /></span>
+					<span><strong>Server</strong><small>Relays &amp; authorizes</small></span>
+				</li>
+				<li class="hop" aria-hidden="true"><Icon name="fluent:globe-24-regular" size={14} /></li>
+				<li>
+					<span class="node-icon"><Icon name="fluent:agents-24-regular" size={20} /></span>
+					<span><strong>Agent</strong><small>On the printers' network</small></span>
+				</li>
+				<li class="hop" aria-hidden="true"><Icon name="fluent:wifi-1-24-regular" size={14} /></li>
+				<li>
+					<span class="node-icon"><Icon name="fluent:print-24-regular" size={20} /></span>
+					<span><strong>Printers</strong><small>Bambu Lab, Klipper</small></span>
+				</li>
+			</ol>
+		</div>
+	</div>
+</section>
+
+<style>
+	.roadmap-section {
+		padding-top: 0;
+	}
+
+	.roadmap {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: 32px;
+		align-items: center;
+		padding: clamp(24px, 4vw, 36px);
+		border-radius: var(--radius-lg);
+		border: 1px dashed var(--border-strong);
+		background: rgba(255, 255, 255, 0.02);
+	}
+
+	.tag {
+		display: inline-block;
+		padding: 3px 10px;
+		border-radius: 999px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--brand-mint);
+		background: rgba(166, 220, 201, 0.08);
+		border: 1px solid rgba(166, 220, 201, 0.25);
+	}
+
+	h2 {
+		margin-top: 14px;
+		font-size: 1.5rem;
+	}
+
+	.roadmap-copy p {
+		margin-top: 10px;
+		color: var(--text-muted);
+		font-size: 0.96rem;
+	}
+
+	.chain {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.chain li:not(.hop) {
+		flex: 1 1 0;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		padding: 16px 8px;
+		border-radius: 12px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		text-align: center;
+	}
+
+	.chain strong {
+		display: block;
+		font-size: 0.95rem;
+	}
+
+	.chain small {
+		display: block;
+		color: var(--text-faint);
+		font-size: 0.78rem;
+		line-height: 1.35;
+	}
+
+	.node-icon {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 10px;
+		color: var(--brand-mint);
+		background: rgba(27, 127, 132, 0.3);
+	}
+
+	.hop {
+		flex: none;
+		display: grid;
+		place-items: center;
+		color: var(--brand-teal-bright);
+	}
+
+	@media (max-width: 900px) {
+		.roadmap {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.chain {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.chain li:not(.hop) {
+			flex-direction: row;
+			text-align: left;
+			padding: 12px 14px;
+		}
+	}
+</style>

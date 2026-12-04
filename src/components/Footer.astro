@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { ISSUES_URL, RELEASES_URL, REPO_URL } from '../lib/links';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<div class="container inner">
+		<div class="brand">
+			<Image src={logo} alt="" width={28} height={28} densities={[1, 2]} class="logo" />
+			<span>OctaGrid</span>
+		</div>
+		<nav aria-label="Footer">
+			<a href={REPO_URL} target="_blank" rel="noopener">GitHub</a>
+			<a href={RELEASES_URL} target="_blank" rel="noopener">Releases</a>
+			<a href={ISSUES_URL} target="_blank" rel="noopener">Issues</a>
+			<a href={`${REPO_URL}/blob/main/LICENSE.txt`} target="_blank" rel="noopener">MIT License</a>
+			<a href="/privacy/">Privacy</a>
+		</nav>
+		<p class="fine">
+			© {year} OctaGrid contributors. Bambu Lab and Klipper are trademarks of their respective owners; OctaGrid is
+			an independent project and is not affiliated with them.
+		</p>
+	</div>
+</footer>
+
+<style>
+	footer {
+		border-top: 1px solid var(--border);
+		padding-block: 40px;
+	}
+
+	.inner {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: 20px 32px;
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-family: var(--font-display);
+		font-weight: 700;
+	}
+
+	.brand :global(.logo) {
+		border-radius: 7px;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 8px 24px;
+	}
+
+	nav a {
+		color: var(--text-muted);
+		text-decoration: none;
+		font-size: 0.92rem;
+	}
+
+	nav a:hover {
+		color: var(--text);
+	}
+
+	.fine {
+		grid-column: 1 / -1;
+		color: var(--text-faint);
+		font-size: 0.82rem;
+	}
+
+	@media (max-width: 640px) {
+		.inner {
+			grid-template-columns: 1fr;
+		}
+		nav {
+			justify-content: flex-start;
+		}
+	}
+</style>

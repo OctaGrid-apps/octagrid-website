@@ -1,0 +1,233 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const points = [
+	{
+		title: 'Everything runs on your PC',
+		text: "There's no server to set up. The app runs its own agent, which connects to your printers.",
+	},
+	{
+		title: 'Your data stays on your PC',
+		text: 'Your printers, settings and data stay under %AppData%\\OctaGrid. No usage tracking.',
+	},
+	{
+		title: 'Straight to the printer',
+		text: 'Connectors talk to each printer over your local network, using the protocol the firmware already speaks.',
+	},
+];
+---
+
+<section class="section" id="how-it-works">
+	<div class="container grid">
+		<div>
+			<span class="eyebrow">How it works</span>
+			<h2 class="section-title">Local-first, by design.</h2>
+			<p class="section-lead">
+				OctaGrid keeps the whole pipeline on your machine, from the dashboard down to the printer connection.
+			</p>
+
+			<ol class="points">
+				{
+					points.map((p, i) => (
+						<li>
+							<span class="num">{String(i + 1).padStart(2, '0')}</span>
+							<div>
+								<h3>{p.title}</h3>
+								<p>{p.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+
+		<figure class="diagram" aria-label="OctaGrid architecture: the desktop app contains the dashboard, an agent and a SQLite database; the agent's connectors reach Bambu Lab and Klipper printers over the local network.">
+			<div class="pc">
+				<div class="pc-label">Your PC · OctaGrid app</div>
+				<div class="box ui">
+					<Icon name="fluent:dashboard-20-regular" size={20} />
+					<span>Dashboard</span>
+				</div>
+				<div class="row">
+					<div class="box">
+						<Icon name="fluent:agents-24-regular" size={20} />
+						<span>Agent</span>
+					</div>
+					<div class="box">
+						<Icon name="fluent:database-24-regular" size={20} />
+						<span>SQLite</span>
+					</div>
+				</div>
+				<div class="box connectors">
+					<Icon name="fluent:extension-24-regular" size={20} />
+					<span>Connectors</span>
+				</div>
+			</div>
+
+			<div class="link" aria-hidden="true">
+				<span class="line"></span>
+				<span class="lan"><Icon name="fluent:wifi-1-24-regular" size={16} /> Local network</span>
+				<span class="line"></span>
+			</div>
+
+			<div class="printers">
+				<div class="box printer">
+					<Icon name="fluent:print-24-regular" size={20} />
+					<span>Bambu Lab<small>MQTT + FTPS</small></span>
+				</div>
+				<div class="box printer">
+					<Icon name="fluent:print-24-regular" size={20} />
+					<span>Klipper<small>Moonraker</small></span>
+				</div>
+			</div>
+		</figure>
+	</div>
+
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(40px, 6vw, 80px);
+		align-items: center;
+	}
+
+	.points {
+		list-style: none;
+		margin: 36px 0 0;
+		padding: 0;
+		display: grid;
+		gap: 22px;
+	}
+
+	.points li {
+		display: flex;
+		gap: 16px;
+	}
+
+	.num {
+		font-family: var(--font-display);
+		font-weight: 700;
+		color: var(--brand-teal-bright);
+		font-size: 0.95rem;
+		padding-top: 2px;
+	}
+
+	.points h3 {
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	.points p {
+		margin-top: 4px;
+		color: var(--text-muted);
+		font-size: 0.96rem;
+	}
+
+	.diagram {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.pc {
+		position: relative;
+		display: grid;
+		gap: 10px;
+		padding: 40px 18px 18px;
+		border-radius: var(--radius-lg);
+		border: 1px solid var(--border-strong);
+		background:
+			radial-gradient(80% 60% at 50% 0%, rgba(27, 127, 132, 0.25), transparent 70%),
+			var(--bg-raised);
+	}
+
+	.pc-label {
+		position: absolute;
+		top: 12px;
+		left: 18px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-faint);
+	}
+
+	.row,
+	.printers {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+	}
+
+	.box {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 14px 16px;
+		border-radius: 12px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+
+	.box :global(svg) {
+		color: var(--brand-mint);
+		flex: none;
+	}
+
+	.box.ui {
+		background: rgba(27, 127, 132, 0.28);
+		border-color: rgba(166, 220, 201, 0.3);
+	}
+
+	.box.connectors {
+		border-style: dashed;
+		border-color: var(--border-strong);
+	}
+
+	.box small {
+		display: block;
+		font-weight: 400;
+		font-size: 0.8rem;
+		color: var(--text-faint);
+	}
+
+	.link {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding-block: 4px;
+	}
+
+	.line {
+		width: 2px;
+		height: 22px;
+		background: repeating-linear-gradient(180deg, var(--brand-teal-bright) 0 4px, transparent 4px 8px);
+	}
+
+	.lan {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 12px;
+		border-radius: 999px;
+		border: 1px solid var(--border-strong);
+		font-size: 0.8rem;
+		color: var(--text-muted);
+	}
+
+	.printer {
+		background: var(--bg-raised);
+	}
+
+	@media (max-width: 900px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+</style>

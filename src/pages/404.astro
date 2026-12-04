@@ -1,0 +1,92 @@
+---
+// Served for unknown URLs because of not_found_handling in wrangler.jsonc.
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import logo from '../assets/logo.png';
+import { ISSUES_URL } from '../lib/links';
+---
+
+<Base title="Page not found — OctaGrid" description="This page does not exist on the OctaGrid website." noindex>
+	<main class="not-found">
+		<div class="glow" aria-hidden="true"></div>
+		<div class="container inner">
+			<a href="/" aria-label="OctaGrid home">
+				<Image src={logo} alt="" width={72} height={72} densities={[1, 2]} class="logo" loading="eager" />
+			</a>
+			<p class="code">404</p>
+			<h1>This printer is offline.</h1>
+			<p class="lead">The page you are looking for doesn't exist or has moved.</p>
+			<div class="ctas">
+				<a class="btn btn-primary" href="/">
+					<Icon name="fluent:home-24-regular" />
+					Back to the homepage
+				</a>
+				<a class="btn btn-ghost" href={ISSUES_URL} target="_blank" rel="noopener">
+					<Icon name="fluent:bug-24-regular" />
+					Report a broken link
+				</a>
+			</div>
+		</div>
+	</main>
+	<Footer />
+</Base>
+
+<style>
+	.not-found {
+		position: relative;
+		overflow: hidden;
+		min-height: calc(100vh - 140px);
+		display: grid;
+		place-items: center;
+		padding-block: 80px;
+	}
+
+	.glow {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(40% 45% at 50% 35%, rgba(27, 127, 132, 0.4), transparent 70%);
+		pointer-events: none;
+	}
+
+	.inner {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	.inner :global(.logo) {
+		border-radius: 18px;
+	}
+
+	.code {
+		margin-top: 28px;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 0.9rem;
+		letter-spacing: 0.2em;
+		color: var(--accent);
+	}
+
+	h1 {
+		margin-top: 10px;
+		font-size: clamp(2rem, 5vw, 3rem);
+	}
+
+	.lead {
+		margin-top: 14px;
+		color: var(--text-muted);
+		font-size: 1.08rem;
+	}
+
+	.ctas {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-top: 32px;
+	}
+</style>

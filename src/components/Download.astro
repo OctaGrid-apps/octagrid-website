@@ -1,0 +1,228 @@
+---
+import { Icon } from 'astro-icon/components';
+import { INSTALLER_URL, ISSUES_URL, PORTABLE_URL, RELEASES_URL, STORE_URL } from '../lib/links';
+---
+
+<section class="section" id="download">
+	<div class="container">
+		<div class="panel">
+			<div class="intro">
+				<span class="eyebrow">Download</span>
+				<h2 class="section-title">Get OctaGrid for Windows.</h2>
+				<p class="section-lead">Pre-release builds for Windows x64.</p>
+			</div>
+
+			<div class="options">
+				<a class="option" href={INSTALLER_URL}>
+					<span class="icon"><Icon name="fluent:box-24-regular" size={24} /></span>
+					<span class="text">
+						<strong>Installer</strong>
+						<span>Recommended · updates itself</span>
+					</span>
+					<Icon name="fluent:arrow-download-24-regular" size={20} class="go" />
+				</a>
+				<a class="option" href={PORTABLE_URL}>
+					<span class="icon"><Icon name="fluent:folder-zip-24-regular" size={24} /></span>
+					<span class="text">
+						<strong>Portable</strong>
+						<span>Zip, no install needed</span>
+					</span>
+					<Icon name="fluent:arrow-download-24-regular" size={20} class="go" />
+				</a>
+				<a class="option" href={STORE_URL} target="_blank" rel="noopener">
+					<span class="icon"><Icon name="fa7-brands:windows" size={24} /></span>
+					<span class="text">
+						<strong>Microsoft Store</strong>
+						<span>Stable releases only</span>
+					</span>
+					<Icon name="fluent:arrow-right-24-regular" size={20} class="go" />
+				</a>
+			</div>
+
+			<p class="smartscreen">
+				<Icon name="fluent:shield-24-regular" size={18} />
+				<span>Windows may warn you about the installer. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</span>
+			</p>
+
+			<div class="notice" role="note">
+				<Icon name="fluent:warning-24-regular" size={20} class="notice-icon" />
+				<div>
+					<strong>OctaGrid is in pre-alpha.</strong>{' '}
+					Expect bugs and missing features, and know that the local database schema may change between releases.
+					Please report what you find in <a href={ISSUES_URL} target="_blank" rel="noopener">GitHub Issues</a> —
+					early feedback shapes what gets built next.
+					<span class="safety">
+						OctaGrid sends real commands to your printer. Don&apos;t leave prints unattended.
+					</span>
+				</div>
+			</div>
+
+			<p class="all">
+				<a href={RELEASES_URL} target="_blank" rel="noopener">All releases &amp; changelogs <Icon name="fluent:arrow-right-24-regular" size={14} /></a>
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.panel {
+		padding: clamp(28px, 5vw, 56px);
+		border-radius: 28px;
+		border: 1px solid var(--border-strong);
+		background:
+			radial-gradient(70% 90% at 100% 0%, rgba(27, 127, 132, 0.35), transparent 70%),
+			radial-gradient(50% 60% at 0% 100%, rgba(166, 220, 201, 0.08), transparent 70%),
+			var(--bg-raised);
+	}
+
+	.options {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+		margin-top: 36px;
+	}
+
+	.option {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 18px;
+		border-radius: var(--radius);
+		background: rgba(2, 27, 29, 0.55);
+		border: 1px solid var(--border);
+		text-decoration: none;
+		transition:
+			border-color 0.15s ease,
+			transform 0.15s ease;
+	}
+
+	.option:hover {
+		border-color: var(--accent);
+		transform: translateY(-2px);
+	}
+
+	.option:first-child {
+		background: var(--brand-mint);
+		color: var(--brand-ink);
+		border-color: transparent;
+	}
+
+	.option:first-child .text span {
+		color: rgba(0, 41, 44, 0.72);
+	}
+
+	.option:first-child .icon {
+		background: rgba(0, 41, 44, 0.12);
+		color: var(--brand-ink);
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		flex: none;
+		border-radius: 12px;
+		background: rgba(166, 220, 201, 0.1);
+		color: var(--brand-mint);
+	}
+
+	.text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		flex: 1;
+	}
+
+	.text strong {
+		font-size: 1.02rem;
+	}
+
+	.text span {
+		font-size: 0.85rem;
+		color: var(--text-muted);
+		line-height: 1.4;
+	}
+
+	.option :global(.go) {
+		flex: none;
+		opacity: 0.7;
+	}
+
+	.smartscreen {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin-top: 14px;
+		color: var(--text-muted);
+		font-size: 0.9rem;
+	}
+
+	.smartscreen :global(svg) {
+		flex: none;
+		color: var(--brand-mint);
+	}
+
+	.smartscreen strong {
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	.safety {
+		display: block;
+		margin-top: 8px;
+		color: var(--text);
+		font-weight: 500;
+	}
+
+	.notice {
+		display: flex;
+		gap: 14px;
+		margin-top: 28px;
+		padding: 18px 20px;
+		border-radius: var(--radius);
+		border: 1px solid rgba(242, 196, 109, 0.3);
+		background: rgba(242, 196, 109, 0.06);
+		color: var(--text-muted);
+		font-size: 0.95rem;
+	}
+
+	.notice strong {
+		color: var(--warn);
+	}
+
+	.notice a {
+		color: var(--text);
+		text-underline-offset: 3px;
+	}
+
+	.notice :global(.notice-icon) {
+		flex: none;
+		color: var(--warn);
+		margin-top: 2px;
+	}
+
+	.all {
+		margin-top: 20px;
+	}
+
+	.all a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--accent);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.all a:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 900px) {
+		.options {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
