@@ -23,10 +23,9 @@ The site runs at http://localhost:4321.
 ## Project layout
 
 ```text
-public/                 favicon, Open Graph image, robots.txt, Cloudflare _headers
+public/                 app icon (favicon.svg, also the site logo), Open Graph image, robots.txt, Cloudflare _headers
 wrangler.jsonc          Cloudflare Workers config (static assets from dist/)
 src/
-  assets/logo.png       app icon (from OctaGrid.Client.Desktop/Assets)
   components/           one component per page section
   layouts/Base.astro    <head>, meta tags, global styles
   layouts/Legal.astro   layout for Markdown pages such as the privacy policy

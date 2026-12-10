@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
 import { ISSUES_URL, RELEASES_URL, REPO_URL } from '../lib/links';
 
 const year = new Date().getFullYear();
@@ -9,7 +7,7 @@ const year = new Date().getFullYear();
 <footer>
 	<div class="container inner">
 		<div class="brand">
-			<Image src={logo} alt="" width={28} height={28} densities={[1, 2]} class="logo" />
+			<img src="/favicon.svg" alt="" width="28" height="28" class="logo" loading="lazy" />
 			<span>OctaGrid</span>
 		</div>
 		<nav aria-label="Footer">

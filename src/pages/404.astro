@@ -1,10 +1,8 @@
 ---
 // Served for unknown URLs because of not_found_handling in wrangler.jsonc.
-import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
-import logo from '../assets/logo.png';
 import { ISSUES_URL } from '../lib/links';
 ---
 
@@ -13,7 +11,7 @@ import { ISSUES_URL } from '../lib/links';
 		<div class="glow" aria-hidden="true"></div>
 		<div class="container inner">
 			<a href="/" aria-label="OctaGrid home">
-				<Image src={logo} alt="" width={72} height={72} densities={[1, 2]} class="logo" loading="eager" />
+				<img src="/favicon.svg" alt="" width="72" height="72" class="logo" />
 			</a>
 			<p class="code">404</p>
 			<h1>This printer is offline.</h1>

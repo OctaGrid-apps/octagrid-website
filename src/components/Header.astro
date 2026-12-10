@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo.png';
 import { Icon } from 'astro-icon/components';
 import { REPO_URL } from '../lib/links';
 
@@ -15,7 +13,7 @@ const links = [
 <header class="site-header">
 	<div class="container bar">
 		<a href="/#top" class="brand" aria-label="OctaGrid home">
-			<Image src={logo} alt="" width={36} height={36} densities={[1, 2]} class="brand-logo" loading="eager" />
+			<img src="/favicon.svg" alt="" width="36" height="36" class="brand-logo" />
 			<span class="brand-name">OctaGrid</span>
 			<span class="badge">Pre-alpha</span>
 		</a>
